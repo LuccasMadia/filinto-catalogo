@@ -72,7 +72,7 @@ export function CategorySection({ id, titulo, produtos, lista, imagemADireita }:
           )}
         </div>
         {/* No celular as colunas se ajustam ao tamanho dos nomes e a fonte acompanha a largura. */}
-        <ul className="grid w-full grid-cols-[auto_auto] justify-between gap-x-2 gap-y-3 text-[length:clamp(0.6875rem,3.1vw,1rem)] sm:flex-1 sm:grid-cols-2 sm:gap-x-8 sm:text-base">
+        <ul className="grid w-full grid-cols-[fit-content(11.5em)_auto] justify-center gap-x-4 gap-y-3 text-[length:clamp(0.75rem,3.45vw,1rem)] sm:flex-1 sm:grid-cols-2 sm:gap-x-8 sm:text-base">
           {produtos.map((produto) => (
             <li
               key={produto.id}
