@@ -54,9 +54,11 @@ export function CategorySection({ id, titulo, produtos, lista, imagemADireita }:
       </h2>
       {lista ? (
         <div
-          className={`flex items-center gap-5 sm:gap-8 ${imagemADireita ? "flex-row-reverse" : ""}`}
+          className={`flex flex-col items-center gap-6 sm:gap-8 ${
+            imagemADireita ? "sm:flex-row-reverse" : "sm:flex-row"
+          }`}
         >
-        <div className="w-32 shrink-0 sm:w-60">
+        <div className="w-64 max-w-full shrink-0 sm:w-60">
           {lista.imagem ? (
             <Image
               src={lista.imagem}
@@ -69,23 +71,26 @@ export function CategorySection({ id, titulo, produtos, lista, imagemADireita }:
             <ProductImagePlaceholder nome={titulo} />
           )}
         </div>
-        <ul className="grid flex-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+        {/* No celular as colunas se ajustam ao tamanho dos nomes e a fonte acompanha a largura. */}
+        <ul className="grid w-full grid-cols-[auto_auto] justify-between gap-x-2 gap-y-3 text-[length:clamp(0.6875rem,3.1vw,1rem)] sm:flex-1 sm:grid-cols-2 sm:gap-x-8 sm:text-base">
           {produtos.map((produto) => (
             <li
               key={produto.id}
-              className={`font-semibold ${
+              className={`flex items-baseline font-semibold ${
                 produto.esgotado ? "text-neutral-400 line-through" : "text-neutral-900"
               }`}
             >
-              <span aria-hidden="true" className="mr-2 text-brand no-underline">
+              <span aria-hidden="true" className="mr-1.5 text-brand no-underline sm:mr-2">
                 •
               </span>
-              {produto.nome}
-              {produto.esgotado ? (
-                <span className="ml-2 text-xs font-bold uppercase tracking-widest no-underline">
-                  Esgotado
-                </span>
-              ) : null}
+              <span>
+                {produto.nome}
+                {produto.esgotado ? (
+                  <span className="ml-2 text-xs font-bold uppercase tracking-widest no-underline">
+                    Esgotado
+                  </span>
+                ) : null}
+              </span>
             </li>
           ))}
         </ul>
