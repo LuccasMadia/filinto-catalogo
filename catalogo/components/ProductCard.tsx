@@ -3,6 +3,9 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ProductImagePlaceholder } from "./ProductImagePlaceholder";
 
+// Tamanho único dos nomes de produto (cartões e listas): acompanha a largura no celular, 16px a partir de sm.
+export const TAMANHO_NOME_PRODUTO = "text-[length:clamp(0.75rem,3.45vw,1rem)] sm:text-base";
+
 export function ProductCard({ produto, atraso = 0 }: { produto: Produto; atraso?: number }) {
   return (
     <motion.div
@@ -34,7 +37,9 @@ export function ProductCard({ produto, atraso = 0 }: { produto: Produto; atraso?
         </span>
       ) : null}
       </div>
-      <h3 className="text-center font-semibold text-neutral-900">{produto.nome}</h3>
+      <h3 className={`text-center font-semibold text-neutral-900 ${TAMANHO_NOME_PRODUTO}`}>
+        {produto.nome}
+      </h3>
     </motion.div>
   );
 }
