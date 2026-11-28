@@ -31,6 +31,29 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Barra de rolagem fina na cor da marca. No Chrome, usar scrollbar-width/color
+   anula o ::-webkit-scrollbar, por isso eles ficam só para o Firefox. */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand);
+  border-radius: 999px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand) transparent;
+  }
+}
+
 ::selection {
   background: var(--brand);
   color: #fff;
