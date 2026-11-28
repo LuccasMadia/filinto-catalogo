@@ -73,7 +73,7 @@ export function CategorySection({ id, titulo, produtos, lista, imagemADireita }:
         </div>
         {/* No celular as colunas se ajustam ao tamanho dos nomes e a fonte acompanha a largura. */}
         <ul
-          className={`grid w-full grid-cols-[fit-content(11.5em)_auto] justify-center gap-x-4 gap-y-3 sm:flex-1 sm:grid-cols-2 sm:gap-x-8 ${TAMANHO_NOME_PRODUTO}`}
+          className={`grid w-full grid-cols-[fit-content(11.5em)_auto] justify-center gap-x-4 gap-y-3 sm:flex-1 sm:grid-cols-2 sm:gap-x-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:gap-x-5 ${TAMANHO_NOME_PRODUTO}`}
         >
           {produtos.map((produto) => (
             <li
